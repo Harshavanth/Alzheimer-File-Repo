@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction Result | APS</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        /* Top Banner */
+        .header {
+            background-color: #6a1bb1;
+            height: 180px;
+            border-bottom-left-radius: 60px;
+            border-bottom-right-radius: 60px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: -80px auto 40px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 0 18px rgba(0,0,0,0.15);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .result-text {
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .nondemented {
+            color: #2e7d32;
+        }
+
+        .demented {
+            color: #d32f2f;
+        }
+
+        .converted {
+            color: #f57c00;
+        }
+
+        .confidence {
+            text-align: center;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        /* Robot Section */
+        .robot-container {
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .robot {
+            width: 140px;
+            animation: float 2.5s ease-in-out infinite;
+        }
+
+        .robot-text {
+            font-size: 17px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .good {
+            color: #2e7d32;
+        }
+
+        .warning {
+            color: #d32f2f;
+        }
+
+        .info {
+            color: #f57c00;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+            100% { transform: translateY(0); }
+        }
+
+        .graph-title {
+            text-align: center;
+            font-size: 22px;
+            margin: 30px 0 20px;
+        }
+
+        .graphs {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .graph-box {
+            text-align: center;
+        }
+
+        .graph-box img {
+            width: 380px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .predict-again {
+            display: block;
+            text-align: center;
+            margin-top: 35px;
+            font-weight: bold;
+            color: #6a1bb1;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .predict-again:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <div class="header"></div>
+
+    <!-- RESULT CARD -->
+    <div class="container">
+
+        <h1>Result</h1>
+
+        <!-- Result Text -->
+        <div class="result-text 
+            {% if result == 'Nondemented' %}nondemented
+            {% elif result == 'Demented' %}demented
+            {% else %}converted{% endif %}">
+            {{ result }}
+        </div>
+
+        <div class="confidence">
+            <strong>Confidence:</strong> {{ confidence }}%
+        </div>
+
+        <!-- Robot Reaction -->
+        <div class="robot-container">
+            {% if result == "Nondemented" %}
+                <img src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png"
+                     class="robot">
+                <div class="robot-text good">
+                    Patient appears healthy 
+                </div>
+
+            {% elif result == "Demented" %}
+                <img src="https://cdn-icons-png.flaticon.com/512/4712/4712126.png"
+                     class="robot">
+                <div class="robot-text warning">
+                    Medical attention is recommended 
+                </div>
+
+            {% else %}
+                <img src="https://cdn-icons-png.flaticon.com/512/4712/4712144.png"
+                     class="robot">
+                <div class="robot-text info">
+                    Patient under observation 
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Graphs -->
+        <div class="graph-title">Prediction Graph</div>
+
+        <div class="graphs">
+            <div class="graph-box">
+                <h4>Outcome Distribution</h4>
+                <img src="{{ url_for('static', filename='pie.png') }}" alt="Pie Chart">
+            </div>
+
+            <div class="graph-box">
+                <h4>Correlation Matrix</h4>
+                <img src="{{ url_for('static', filename='correlation.png') }}" alt="Correlation Matrix">
+            </div>
+        </div>
+
+        <a href="/form" class="predict-again">Predict Again</a>
+
+    </div>
+
+</body>
+</html>

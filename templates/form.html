@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction Form | APS</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        /* Top header */
+        .header {
+            height: 60px;
+            background-color: #6a1bb1;
+        }
+
+        .main-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 40px;
+            gap: 80px;
+        }
+
+        /* FORM CARD */
+        .form-card {
+            background: white;
+            width: 400px;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.15);
+        }
+
+        .form-card h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #6a1bb1;
+            color: white;
+            border: none;
+            font-size: 16px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #5a1599;
+        }
+
+        /* ROBOT */
+        .robot {
+            width: 160px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0); }
+        }
+
+        .robot-container {
+            text-align: center;
+        }
+
+        .robot-text {
+            margin-top: 10px;
+            font-weight: bold;
+            color: #6a1bb1;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header"></div>
+
+<div class="main-container">
+
+    <!-- FORM -->
+    <div class="form-card">
+        <h2>Form</h2>
+        <form method="POST" action="/predict">
+
+            <label>Visit Number</label>
+            <input type="number" name="Visit" required>
+
+            <label>MR Delay (days)</label>
+            <input type="number" name="MR_Delay" required>
+
+            <label>Gender</label>
+            <select name="Gender" required>
+                <option value="">Choose</option>
+                <option value="1">Male</option>
+                <option value="0">Female</option>
+            </select>
+
+            <label>Dominant Hand</label>
+            <select name="Hand" required>
+                <option value="">Choose</option>
+                <option value="1">Right</option>
+                <option value="0">Left</option>
+            </select>
+
+            <label>Age</label>
+            <input type="number" name="Age" required>
+
+            <button type="submit">Predict</button>
+        </form>
+    </div>
+
+    <!-- ROBOT ANIMATION -->
+    <div class="robot-container">
+        <img class="robot"
+             src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png"
+             alt="AI Robot">
+        <div class="robot-text">AI Assistant</div>
+    </div>
+
+</div>
+
+</body>
+</html>

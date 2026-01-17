@@ -1,0 +1,5 @@
+body { font-family: Arial; text-align:center; }
+.purple { background:#6a1b9a; color:white; height:100vh; }
+form { background:white; width:300px; margin:auto; padding:20px; }
+input { width:100%; margin:5px; padding:8px; }
+button { background:#6a1b9a; color:white; padding:10px; }
