@@ -1,148 +1,167 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Prediction Result | APS</title>
+<meta charset="UTF-8">
+<title>Prediction Result | APS</title>
 
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, Helvetica, sans-serif;
-            background-color: #f4f4f4;
-        }
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+    }
 
-        /* Top Banner */
-        .header {
-            background-color: #6a1bb1;
-            height: 180px;
-            border-bottom-left-radius: 60px;
-            border-bottom-right-radius: 60px;
+    /* HEADER */
+    .header {
+        height: 60px;
+        background: linear-gradient(to right, #5a1599, #6a1bb1);
+    }
+
+    /* MAIN BACKGROUND */
+    .main-container {
+        min-height: calc(100vh - 60px);
+        padding: 3vw;
+
+        background-image: url("{{ url_for('static', filename='patient.png') }}");
+        background-size: 45vw; /* 👈 responsive scaling */
+        background-position: right center;
+        background-repeat: no-repeat;
+
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+
+        position: relative;
+    }
+
+    /* LIGHT OVERLAY */
+    .main-container::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+
+        background: linear-gradient(
+            to right,
+            rgba(90,21,153,0.75) 20%,
+            rgba(90,21,153,0.4) 40%,
+            rgba(90,21,153,0.1) 65%,
+            transparent 85%
+        );
+
+        z-index: 1;
+    }
+
+    /* RESULT CARD */
+    .container {
+        position: relative;
+        z-index: 2;
+
+        width: 38vw;              /* 👈 responsive width */
+        max-width: 650px;         /* 👈 limit */
+        min-width: 320px;
+
+        margin-left: 2vw;
+
+        background: rgba(255,255,255,0.9);
+        backdrop-filter: blur(6px);
+
+        padding: 2vw;
+        border-radius: 15px;
+
+        box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 10px;
+        font-size: 2vw;
+    }
+
+    .result-text {
+        text-align: center;
+        font-size: 1.8vw;
+        font-weight: bold;
+    }
+
+    .nondemented { color: #2e7d32; }
+    .demented { color: #d32f2f; }
+    .converted { color: #f57c00; }
+
+    .confidence {
+        text-align: center;
+        margin: 10px 0;
+        font-size: 1vw;
+    }
+
+    .status {
+        text-align: center;
+        font-weight: bold;
+        margin-bottom: 15px;
+        font-size: 1.2vw;
+    }
+
+    /* GRAPH */
+    .graph-title {
+        text-align: center;
+        font-size: 1.4vw;
+        margin: 15px 0;
+    }
+
+    .graphs {
+        display: flex;
+        justify-content: center;
+        gap: 1vw;
+        flex-wrap: wrap;
+    }
+
+    .graph-box img {
+        width: 16vw; /* 👈 responsive */
+        max-width: 260px;
+        border-radius: 10px;
+        box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+    }
+
+    .predict-again {
+        display: block;
+        text-align: center;
+        margin-top: 15px;
+        font-weight: bold;
+        color: #6a1bb1;
+        text-decoration: none;
+        font-size: 1vw;
+    }
+
+    /* ✅ MOBILE FIX */
+    @media (max-width: 900px) {
+        .main-container {
+            flex-direction: column;
+            background-size: 70%;
+            background-position: center bottom;
         }
 
         .container {
-            max-width: 1100px;
-            margin: -80px auto 40px auto;
-            background: white;
-            padding: 40px;
-            border-radius: 12px;
-            box-shadow: 0 0 18px rgba(0,0,0,0.15);
+            width: 90%;
+            margin: auto;
         }
 
-        h1 {
-            text-align: center;
-            margin-bottom: 10px;
-        }
-
-        .result-text {
-            text-align: center;
-            font-size: 22px;
-            font-weight: bold;
-            margin-bottom: 8px;
-        }
-
-        .nondemented {
-            color: #2e7d32;
-        }
-
-        .demented {
-            color: #d32f2f;
-        }
-
-        .converted {
-            color: #f57c00;
-        }
-
-        .confidence {
-            text-align: center;
-            font-size: 16px;
-            margin-bottom: 25px;
-        }
-
-        /* Robot Section */
-        .robot-container {
-            text-align: center;
-            margin: 25px 0;
-        }
-
-        .robot {
-            width: 140px;
-            animation: float 2.5s ease-in-out infinite;
-        }
-
-        .robot-text {
-            font-size: 17px;
-            font-weight: bold;
-            margin-top: 10px;
-        }
-
-        .good {
-            color: #2e7d32;
-        }
-
-        .warning {
-            color: #d32f2f;
-        }
-
-        .info {
-            color: #f57c00;
-        }
-
-        @keyframes float {
-            0% { transform: translateY(0); }
-            50% { transform: translateY(-12px); }
-            100% { transform: translateY(0); }
-        }
-
-        .graph-title {
-            text-align: center;
-            font-size: 22px;
-            margin: 30px 0 20px;
-        }
-
-        .graphs {
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-            gap: 40px;
-            flex-wrap: wrap;
-        }
-
-        .graph-box {
-            text-align: center;
-        }
-
-        .graph-box img {
-            width: 380px;
-            border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-        }
-
-        .predict-again {
-            display: block;
-            text-align: center;
-            margin-top: 35px;
-            font-weight: bold;
-            color: #6a1bb1;
-            text-decoration: none;
-            font-size: 16px;
-        }
-
-        .predict-again:hover {
-            text-decoration: underline;
-        }
-    </style>
+        h1 { font-size: 24px; }
+        .result-text { font-size: 20px; }
+        .confidence, .status { font-size: 14px; }
+        .graph-title { font-size: 18px; }
+        .graph-box img { width: 140px; }
+    }
+</style>
 </head>
+
 <body>
 
-    <!-- HEADER -->
-    <div class="header"></div>
+<div class="header"></div>
 
-    <!-- RESULT CARD -->
+<div class="main-container">
+
     <div class="container">
 
         <h1>Result</h1>
 
-        <!-- Result Text -->
         <div class="result-text 
             {% if result == 'Nondemented' %}nondemented
             {% elif result == 'Demented' %}demented
@@ -154,49 +173,39 @@
             <strong>Confidence:</strong> {{ confidence }}%
         </div>
 
-        <!-- Robot Reaction -->
-        <div class="robot-container">
+        <div class="status 
+            {% if result == 'Nondemented' %}good
+            {% elif result == 'Demented' %}warning
+            {% else %}info{% endif %}">
+            
             {% if result == "Nondemented" %}
-                <img src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png"
-                     class="robot">
-                <div class="robot-text good">
-                    Patient appears healthy 
-                </div>
-
+                Patient appears healthy
             {% elif result == "Demented" %}
-                <img src="https://cdn-icons-png.flaticon.com/512/4712/4712126.png"
-                     class="robot">
-                <div class="robot-text warning">
-                    Medical attention is recommended 
-                </div>
-
+                Medical attention is recommended
             {% else %}
-                <img src="https://cdn-icons-png.flaticon.com/512/4712/4712144.png"
-                     class="robot">
-                <div class="robot-text info">
-                    Patient under observation 
-                </div>
+                Patient under observation
             {% endif %}
         </div>
 
-        <!-- Graphs -->
         <div class="graph-title">Prediction Graph</div>
 
         <div class="graphs">
             <div class="graph-box">
                 <h4>Outcome Distribution</h4>
-                <img src="{{ url_for('static', filename='pie.png') }}" alt="Pie Chart">
+                <img src="{{ url_for('static', filename='pie.png') }}">
             </div>
 
             <div class="graph-box">
                 <h4>Correlation Matrix</h4>
-                <img src="{{ url_for('static', filename='correlation.png') }}" alt="Correlation Matrix">
+                <img src="{{ url_for('static', filename='correlation.png') }}">
             </div>
         </div>
 
         <a href="/form" class="predict-again">Predict Again</a>
 
     </div>
+
+</div>
 
 </body>
 </html>
